@@ -9,14 +9,14 @@ vim.keymap.set("n", "<leader>fy", function()
     return
   end
 
-  local dir = vim.g.lazyvim_startup_cwd
+  local dir = vim.fn.getcwd()
   local parts = {}
   local path = vim.fs.relpath(dir, file)
-  -- Walk up to a common ancestor when the file is outside the startup directory.
+  -- Walk up to a common ancestor when the file is outside the working directory.
   while not path do
     local parent = vim.fs.dirname(dir)
     if not parent or parent == dir then
-      vim.notify("Cannot make this file path relative to the startup directory", vim.log.levels.WARN)
+      vim.notify("Cannot make this file path relative to the working directory", vim.log.levels.WARN)
       return
     end
     dir = parent
@@ -30,4 +30,4 @@ vim.keymap.set("n", "<leader>fy", function()
   local relative_path = table.concat(parts, "/")
   vim.fn.setreg("+", relative_path, "v")
   vim.notify("Copied relative path: " .. relative_path)
-end, { desc = "Copy File Path Relative to Startup Directory" })
+end, { desc = "Copy File Path Relative to Working Directory" })
