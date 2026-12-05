@@ -27,5 +27,7 @@ vim.keymap.set("n", "<leader>fy", function()
     parts[#parts + 1] = path
   end
 
-  vim.fn.setreg("+", table.concat(parts, "/"), "v")
+  local relative_path = table.concat(parts, "/")
+  vim.fn.setreg("+", relative_path, "v")
+  vim.notify("Copied relative path: " .. relative_path)
 end, { desc = "Copy File Path Relative to Startup Directory" })
