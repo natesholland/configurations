@@ -3,3 +3,4 @@ font-style = Book
 font-style-bold = Bold
 font-style-italic = Book Italic
 font-style-bold-italic = Bold Italic
+macos-option-as-alt = true
