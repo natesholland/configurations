@@ -2,10 +2,23 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
-vim.keymap.set("n", "<leader>fy", function()
+local function get_current_file_path()
   local file = vim.api.nvim_buf_get_name(0)
   if file == "" or vim.bo.buftype ~= "" then
     vim.notify("The current buffer has no file path", vim.log.levels.WARN)
+    return nil
+  end
+  return file
+end
+
+local function copy_path(path, label)
+  vim.fn.setreg("+", path, "v")
+  vim.notify("Copied " .. label .. ": " .. path)
+end
+
+vim.keymap.set("n", "<leader>fy", function()
+  local file = get_current_file_path()
+  if not file then
     return
   end
 
@@ -27,10 +40,17 @@ vim.keymap.set("n", "<leader>fy", function()
     parts[#parts + 1] = path
   end
 
-  local relative_path = table.concat(parts, "/")
-  vim.fn.setreg("+", relative_path, "v")
-  vim.notify("Copied relative path: " .. relative_path)
+  copy_path(table.concat(parts, "/"), "relative path")
 end, { desc = "Copy File Path Relative to Working Directory" })
+
+vim.keymap.set("n", "<leader>fY", function()
+  local file = get_current_file_path()
+  if not file then
+    return
+  end
+
+  copy_path(vim.fn.fnamemodify(file, ":p"), "absolute path")
+end, { desc = "Copy Absolute File Path" })
 
 local navigation_request = 0
 
